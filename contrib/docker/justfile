@@ -1,0 +1,27 @@
+set fallback
+
+docker := require("docker")
+
+# default recipe to display help information
+default:
+    @just --list
+
+# dev docker compose
+dev *ARGS:
+    docker compose -f dev/docker-compose.yml {{ARGS}}
+
+# start docker environment
+up:
+    @just dev up -d --build --remove-orphans
+
+# stop docker environment
+down:
+    @just dev down
+
+# log docker container
+logs SERVICE='app':
+    @just dev logs {{SERVICE}} --follow
+
+# remove all docker resources
+reset:
+    @just dev down -v --remove-orphans
