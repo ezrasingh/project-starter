@@ -1,0 +1,8 @@
+services:
+    app:
+        build:
+            dockerfile: contrib/docker/Dockerfile.alpine
+            context: ../../../
+
+        entrypoint: [tail, -f]
+        command: /dev/null
