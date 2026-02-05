@@ -1,0 +1,7 @@
+FROM alpine:3
+
+RUN adduser -D app
+
+USER app:app
+
+WORKDIR /var/lib
